@@ -1,0 +1,26 @@
+import 'package:b_t_b/features/personalization/screens/address/addressMain/addNewAddress.dart';
+import 'package:b_t_b/features/shop/models/productModel.dart';
+import 'package:b_t_b/features/shop/screens/productDetails/productDetailScreen/productDetailMain/productDetails.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../shop/controllers/productController.dart';
+
+class PersonalizationController extends GetxController{
+  static PersonalizationController get instance=> Get.find();
+  final addController =PageController();
+  var currentIndex=0.obs;
+
+  void updatePageIndicator(int index) {//func to update index
+    currentIndex.value = index;
+  }
+  void userAddAddressNavigation(){
+    Get.to(const AddNewAddress(),transition: Transition.downToUp,duration: const Duration(milliseconds: 700),);
+  }
+  void returnPage(){//previous page navigation
+    Get.back();
+  }
+  void productDetailPageNavigation(BuildContext context,ProductModel product){
+    Get.to(ProductDetail(product: product,),binding:BindingsBuilder(()=>Get.put(ProductController())),transition: Transition.downToUp,duration: const Duration(seconds: 1 ),);
+  }
+}
