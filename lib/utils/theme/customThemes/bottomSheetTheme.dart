@@ -8,13 +8,13 @@ class kBottomSheetTheme {
   static BottomSheetThemeData lightBottomSheetThemeData = BottomSheetThemeData(
     backgroundColor: kColorConstants.klBottomSheetBgColor,
     surfaceTintColor: Colors.white,
-    elevation: 30.0,
-    modalBackgroundColor: kColorConstants.klSecondaryColor,
-    modalBarrierColor: kColorConstants.klErrorColor.withOpacity(0.5),
+    elevation: 15.0,
+    modalBackgroundColor: kColorConstants.klBottomSheetBgColor,
+    modalBarrierColor: Color.fromRGBO(255, 255, 255, 0.5),
     shadowColor: kColorConstants.klShadowColor,
-    modalElevation: 12.0,
+    modalElevation: 20.0,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(kSizes.largeBorderRadius)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(kSizes.smallBorderRadius)),
     ),
     showDragHandle: true,
     dragHandleColor: kColorConstants.klDateTextBottomNavBarSelectedIconColor,

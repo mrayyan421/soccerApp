@@ -1,7 +1,4 @@
-import 'dart:async';
-
-import 'package:b_t_b/features/shop/controllers/productController.dart';
-import 'package:b_t_b/features/shop/screens/productDetails/productDetailScreen/productDetailMain/productDetails.dart';
+/*import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -37,7 +34,7 @@ class SearchContainer extends StatefulWidget {
 
 class _SearchContainerState extends State<SearchContainer> {
   late TextEditingController _textEditingController;
-  final productController = Get.put(ProductController());
+  // final productController = Get.put(ProductController());
   final FocusNode _searchFocusNode = FocusNode();
   bool _showResults = false;
   Timer? _debounceTimer;
@@ -138,7 +135,7 @@ class _SearchContainerState extends State<SearchContainer> {
               onTap: () {
                 Get.back(); // Close search results
                 // Navigate to product detail
-                Get.to(ProductDetail(product: product));
+                // Get.to(ProductDetail(product: product));
               },
               child: Card(
                 child: Column(
@@ -259,4 +256,4 @@ class _SearchContainerState extends State<SearchContainer> {
       ),
     );
   }
-}
+}*/

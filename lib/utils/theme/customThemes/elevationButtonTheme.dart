@@ -6,9 +6,9 @@ import 'mouseCursorTheme.dart';
 
 class kElevatedbuttonTheme{
   kElevatedbuttonTheme._();
-  
+
   static final ElevatedButtonThemeData lightElevatedButtonTheme= ElevatedButtonThemeData(style:ButtonStyle(
-      backgroundColor: const WidgetStatePropertyAll<Color>(kColorConstants.klPrimaryColor),
+      backgroundColor: const WidgetStatePropertyAll<Color>(Color(0xff4A84C7)),
     foregroundColor: const WidgetStatePropertyAll<Color>(kColorConstants.klAntiqueWhiteColor),
     elevation: const WidgetStatePropertyAll<double>(20.0),
     textStyle: WidgetStatePropertyAll<TextStyle?>(kTextTheme.lightTextTheme.bodyMedium),

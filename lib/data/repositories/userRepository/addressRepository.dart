@@ -124,4 +124,22 @@ class AddressRepository {
       throw 'Failed to delete address: ${e.toString()}';
     }
   }
+  ///todo:new mthd
+// Add this method to your AddressRepository class
+  Future<List<AddressModel>> getUserAddressesForUser(String userId) async {
+    try {
+      final snapshot = await FirebaseFirestore.instance
+          .collection('Users')
+          .doc(userId)
+          .collection('addresses')
+          .orderBy('createdAt', descending: true)
+          .get();
+
+      return snapshot.docs
+          .map((doc) => AddressModel.fromFirestore(doc))
+          .toList();
+    } catch (e) {
+      throw 'Failed to get addresses for user: ${e.toString()}';
+    }
+  }
 }

@@ -126,7 +126,7 @@ class _EditCredentialsScreenState extends State<EditCredentialsScreen> {
             // Editable Fields
             Obx(()=> editCredentialsTile(
               title: 'Name',
-              value: userController.user.value.fullName,
+              value: userController.user.value.firstName,
               imgPath: 'assets/icons/rightArrow.png',
               onTap: () {
                 Get.to(const ChangeNameScreen(), transition: Transition.rightToLeftWithFade);

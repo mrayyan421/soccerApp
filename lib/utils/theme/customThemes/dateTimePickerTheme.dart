@@ -5,18 +5,18 @@ class kDateTimePickerTheme {
   kDateTimePickerTheme._();
 
   static DatePickerThemeData lightDateTimePickerTheme = DatePickerThemeData(
-    backgroundColor: kColorConstants.klPrimaryColor,
-    elevation: 5.0,
+    backgroundColor: kColorConstants.klAntiqueWhiteColor,
+    elevation: 2.0,
     shadowColor: kColorConstants.klGreyColor,
     surfaceTintColor: kColorConstants.klShapeColor,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(12.0),
     ),
-    headerBackgroundColor: kColorConstants.klDateBgColor,
+    headerBackgroundColor: kColorConstants.klShadowColor.withOpacity(0.5),
     headerForegroundColor: Colors.white,
     headerHeadlineStyle: const TextStyle(
       color: Colors.white,
-      fontSize: 22.0,
+      fontSize: 40.0,
       fontWeight: FontWeight.bold,
     ),
     headerHelpStyle: const TextStyle(
@@ -50,9 +50,9 @@ class kDateTimePickerTheme {
     }),
     dayOverlayColor: const WidgetStatePropertyAll(kColorConstants.klDayOverlayColor),
     dayShape: const WidgetStatePropertyAll(CircleBorder()),
-    todayForegroundColor: const WidgetStatePropertyAll(kColorConstants.klSelectedDayColor1),
-    todayBackgroundColor: const WidgetStatePropertyAll(kColorConstants.klSelectedDayColor2),
-    todayBorder: const BorderSide(color: kColorConstants.klSelectedDayColor1, width: 2),
+    todayForegroundColor: const WidgetStatePropertyAll(kColorConstants.klAntiqueWhiteColor,),
+    todayBackgroundColor: const WidgetStatePropertyAll(kColorConstants.klPrimaryColor),
+    // todayBorder: const BorderSide(color: kColorConstants.klAntiqueWhiteColor, width: 2),
     yearForegroundColor: const WidgetStatePropertyAll(Colors.white),
     yearBackgroundColor: const WidgetStatePropertyAll(kColorConstants.klSelectedDayColor2),
     yearOverlayColor: const WidgetStatePropertyAll(kColorConstants.klDayOverlayColor),
@@ -76,7 +76,7 @@ class kDateTimePickerTheme {
     ),
     // rangeSelectionBackgroundColor: WidgetStatePropertyAll<Color>(Colors.brown.shade400),
     rangeSelectionOverlayColor: const WidgetStatePropertyAll<Color>(kColorConstants.klSelectedRangeColor),
-    dividerColor: kColorConstants.klAntiqueWhiteColor,
+    dividerColor: kColorConstants.klShapeColor,
     inputDecorationTheme: const InputDecorationTheme(
       border: OutlineInputBorder(),
       enabledBorder: OutlineInputBorder(
@@ -84,10 +84,12 @@ class kDateTimePickerTheme {
       ),
     ),
     cancelButtonStyle: const ButtonStyle(
-      backgroundColor: WidgetStatePropertyAll(kColorConstants.klShapeColor),
+      backgroundColor: WidgetStatePropertyAll(Colors.transparent),
+      foregroundColor: WidgetStatePropertyAll(kColorConstants.klInActiveTickMarkColor), // Cancel text color
     ),
     confirmButtonStyle: const ButtonStyle(
-      backgroundColor: WidgetStatePropertyAll(kColorConstants.klSelectedDayColor1),
+      backgroundColor: WidgetStatePropertyAll(Colors.transparent),
+      foregroundColor: WidgetStatePropertyAll(Colors.white), // OK text color
     ),
   );
 

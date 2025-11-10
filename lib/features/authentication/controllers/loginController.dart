@@ -23,6 +23,7 @@ class LoginController extends GetxController {
 
   //local storage GetX instance
   kLocalStorage localStorage=kLocalStorage();
+  final RxBool isLoading = false.obs;
   final userController=Get.put(UserController());
 
   @override
@@ -175,21 +176,29 @@ Future<void>googleSignIn()async{
       kLoaders.errorSnackBar(title: 'Dang it',message: e.toString());
     }
 }
-///TODO: implement facebook login,Note: You need an approved business for this method...
-  /*Future<void>facebookSignIn()async{
-    try{
+///TODO: implement Twitter login,Note: You need an approved business for this method...
+  /*Future<void> twitterSignIn() async {
+    try {
+      // isLoading(true);
       FFullScreenLoader.openLoadingDialog('Just a minute, Verifying to Log you in', 'assets/images/processing.gif');
       final isConnected=await NetworkManager.instance.isConnected();
+
       if(!isConnected){
         FFullScreenLoader.hideLoading();
         return;
       }
-      final userCredentials=await AuthenticationRepository.instance.loginWithGoogle(emailController.text.trim(), passwordController.text.trim());
-      await userController.saveUserRecord(userCredentials);
+      final userCredential = await AuthenticationRepository.instance.loginWithTwitter();
+
+      // Handle successful login
+      await userController.saveUserRecord(userCredential);
       FFullScreenLoader.hideLoading();
       AuthenticationRepository.instance.screenRedirect();
-    }catch(e){
-      kLoaders.errorSnackBar(title: 'Dang it',message: e.toString());
+    } catch (e) {
+      print(e);
+      kLoaders.errorSnackBar(
+        title: 'Twitter Login Failed',
+        message: e.toString(),
+      );
     }
   }*/
 }

@@ -1,14 +1,12 @@
-import 'package:flutter/material.dart';
+/*import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:b_t_b/common/widgets/customizedShapes/searchBarContainer.dart';
-import '../../../features/shop/controllers/productController.dart';
 
 class KFilter extends StatelessWidget {
   const KFilter({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final productController = Get.put(ProductController());
 
     return Obx(() {
       return SizedBox(
@@ -40,4 +38,4 @@ class KFilter extends StatelessWidget {
         return 'Sort';
     }
   }
-}
+}*/

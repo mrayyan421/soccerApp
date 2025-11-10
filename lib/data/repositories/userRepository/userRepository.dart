@@ -15,7 +15,6 @@ import 'package:image_picker/image_picker.dart';
 import '../../../common/widgets/loaders/basicLoaders.dart';
 import '../../../features/authentication/screens/login/login.dart';
 import '../../../features/personalization/models/addressModel.dart';
-import '../../../features/shop/models/orderModel.dart';
 
 //TODO: this class is for handling user data
 // Repository class for user-related operations.
@@ -24,7 +23,7 @@ class UserRepository extends GetxController {
 
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
-  Future<List<OrderModel>> getUserCartItems(String userId) async {
+  /*Future<List<OrderModel>> getUserCartItems(String userId) async {
     try {
       final snapshot = await _db.collection("Users").doc(userId).collection("cart").where("status", isEqualTo: "Pending").orderBy("orderDate", descending: true).get();
 
@@ -33,7 +32,7 @@ class UserRepository extends GetxController {
       print('Error fetching cart items: $e');
       rethrow;
     }
-  }
+  }*/
   Future<List<AddressModel>> getUserAddresses(String userId) async {
     try {
       final snapshot = await _db.collection("Users").doc(userId).collection("addresses").orderBy("createdAt", descending: true).get();
@@ -64,10 +63,18 @@ class UserRepository extends GetxController {
       await userRef.set(user.toJson());
 
       // 2. Create all subcollections
-      await userRef.collection("cart").doc("initial").set({
+      await userRef.collection("newsFeed").doc("initial").set({
         'initialized': true,
         'createdAt': FieldValue.serverTimestamp(),
         'userId': user.uid,
+      });
+      // 3. Create orders subcollection
+      await userRef.collection("comments").doc("initial").set({
+        'initialized': true,
+        'createdAt': FieldValue.serverTimestamp(),
+        'userId': user.uid,
+        'status': 'ready',
+        'orderCount': 0,
       });
 
       final addressDoc = userRef.collection("addresses").doc("initial");
@@ -75,7 +82,8 @@ class UserRepository extends GetxController {
         await addressDoc.set(AddressModel(
           id: 'initial_${user.uid}',
           userId: user.uid,
-          name: user.fullName.isNotEmpty ? user.fullName : 'User',
+          name: user.firstName.isNotEmpty? user.firstName : 'User',
+          ///TODO: ADD FULL LAST NAME IN ADDRESS MODEL
           phoneNumber: user.phoneNumber ?? '',
           address: '',
           postalCode: '',
@@ -87,28 +95,20 @@ class UserRepository extends GetxController {
         ).toJson());
       }
 
-      // 3. Create orders subcollection
-      await userRef.collection("orders").doc("initial").set({
-        'initialized': true,
-        'createdAt': FieldValue.serverTimestamp(),
-        'userId': user.uid,
-        'status': 'ready',
-        'orderCount': 0,
-      });
+
 
       // 4. NEW: Create seller_stories subcollection for sellers
-      if (user.role == 'Seller') {
         await userRef.collection("seller_stories").doc(user.uid).set({
           'userId': user.uid,
-          'shopName': user.shopName ?? 'ArtsWell',
+          'shopName': user.shopName ?? 'Globul',
           'successStory': '',
+          'dob':user.dob,
           'remarks': '',
           'shopDetails': '',
           'profileImageUrl': '',
           'createdAt': FieldValue.serverTimestamp(),
           'updatedAt': FieldValue.serverTimestamp(),
         });
-      }
 
       print('User document with all subcollections created successfully');
     } catch (e) {
@@ -117,23 +117,34 @@ class UserRepository extends GetxController {
     }
   }
   //get user details
+// In your UserRepository class
   Future<UserModel> fetchUserDetails() async {
     try {
-      // Fetch document from Firestore
-      final documentSnapshot = await FirebaseFirestore.instance.collection("Users").doc(AuthenticationRepository.instance.authUser?.uid).get();
-      if (documentSnapshot.exists) {
-        return UserModel.fromSnapshot(documentSnapshot);
-      } else {
+      final currentUser = AuthenticationRepository.instance.authUser;
+      if (currentUser == null) {
+        print('❌ No authenticated user found');
         return UserModel.empty();
       }
-    } on FirebaseException catch (e) {
-      throw FirebaseException(code: e.code, plugin: '',message: e.message);
-    } on FormatException catch (_) {
-      throw const FormatException('Invalid data format');
-    } on PlatformException catch (e) {
-      throw PlatformException(code: e.code, message: e.message);
+
+      final userDoc = await _db.collection('Users').doc(currentUser.uid).get();
+
+      if (userDoc.exists) {
+        final userData = userDoc.data();
+        if (userData != null) {
+          print('✅ User document found: ${userDoc.id}');
+          print('✅ User data: $userData');
+
+          // Create UserModel from document
+          final userModel = UserModel.fromSnapshot(userDoc as DocumentSnapshot<Map<String, dynamic>>);
+          return userModel;
+        }
+      }
+
+      print('❌ User document does not exist for UID: ${currentUser.uid}');
+      return UserModel.empty();
     } catch (e) {
-      throw 'Something went wrong. Please try again';
+      print('❌ Error fetching user details: $e');
+      return UserModel.empty();
     }
   }
   /// Updates user data in the Firestore collection 'Users'.
@@ -199,7 +210,7 @@ class UserRepository extends GetxController {
         .collection('users')
         .doc(sellerId)
         .get();
-    return doc['shopName'] ?? 'ArtsWell'; // Default fallback
+    return doc['shopName'] ?? 'Globul'; // Default fallback
   }
   ///func to upload img to fb
   Future<void> updateProduct({
@@ -301,4 +312,59 @@ class UserRepository extends GetxController {
       throw 'Something went wrong. Please try again';
     }
   }
+  //todo:new
+  // Fetch all users from Firestore
+  Future<List<UserModel>> fetchAllUsers() async {
+    try {
+      print('🔄 Fetching all users from Firestore...');
+
+      final querySnapshot = await _db
+          .collection('Users')
+          .orderBy('createdAt', descending: true)
+          .get();
+
+      final users = querySnapshot.docs.map((doc) {
+        final data = doc.data();
+        print('✅ User data for ${doc.id}: $data');
+        return UserModel.fromJson({...data, 'uid': doc.id});
+      }).toList();
+
+      print('✅ Successfully fetched ${users.length} users');
+      return users;
+    } catch (e) {
+      print('❌ Error fetching all users: $e');
+      throw Exception('Failed to fetch users: $e');
+    }
+  }
+
+  // Search users by name or email
+  Future<List<UserModel>> searchUsers(String query) async {
+    try {
+      if (query.isEmpty) {
+        return fetchAllUsers();
+      }
+
+      final querySnapshot = await _db
+          .collection('Users')
+          .where('firstName', isGreaterThanOrEqualTo: query)
+          .where('firstName', isLessThan: query + 'z')
+          .get();
+
+      final emailQuerySnapshot = await _db
+          .collection('Users')
+          .where('email', isGreaterThanOrEqualTo: query)
+          .where('email', isLessThan: query + 'z')
+          .get();
+
+      final allDocs = {...querySnapshot.docs, ...emailQuerySnapshot.docs};
+
+      return allDocs.map((doc) {
+        return UserModel.fromJson({...doc.data(), 'uid': doc.id});
+      }).toList();
+    } catch (e) {
+      print('❌ Error searching users: $e');
+      throw Exception('Failed to search users: $e');
+    }
+  }
+
 }

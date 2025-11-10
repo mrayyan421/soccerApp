@@ -9,7 +9,9 @@ class kSizes{
   static const double smallPadding= 8;
   static const double mediumPadding= 12;
   static const double largePadding= 24;
+  static const double largePaddingAreaChat= 21;
   static const double xlargePadding= 28;
+  static const double xxlargePadding= 92;
   static const double paddingSettingScreen=125;
 
   //icon
@@ -18,6 +20,8 @@ class kSizes{
   static const double mediumIcon= 22.0;
   static const double largeIcon= 26.0;
   static const double xlargIcon= 50.0;
+  static const double xxlargIcon= 86.0;
+  static const double xxxlargIcon= 112.0;
 
   //img
   static const double imageThumbSize= 50.0;
@@ -27,6 +31,7 @@ class kSizes{
   static const double mediumBorderRadius=12.0;
   static const double mediumBorderRadiusPadding=12.0;
   static const double largeBorderRadius=120.0;
+  static const double largeBorderRadiusChat=80.0;
 
   //divider
   static const double dividerHeight= 1.0;
@@ -42,15 +47,15 @@ class kSizes{
 
   //bottom navigation bar size
   static const double bottomNavbarSize= 62.0;
-  static const double AppBarSize= 48.0;
+  static const double AppBarSize= 81.0;
   //Grid space
   static const double gridViewSpace=15.0;
 
   //animation time
-  static const int initialAnimationTime=900;
+  static const int initialAnimationTime=600;
   //Elevation button size
   static const double elevatedButtonWidth=200.0;
-  static const double elevatedButtonHeight=48.0;
+  static const double elevatedButtonHeight=38.0;
 
   static const double promotionImageHeight=410.0;
   static const double promotionImageWidth=140.0;

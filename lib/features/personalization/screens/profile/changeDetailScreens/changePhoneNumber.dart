@@ -3,6 +3,7 @@ import 'package:b_t_b/utils/constants/size.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../utils/constants/colorConstants.dart';
 import '../../../../../utils/validators/validator.dart';
 import '../changeDetailControllers/updateNameController.dart';
 
@@ -14,7 +15,7 @@ class ChangePhoneNumber extends StatelessWidget {
     final controller = Get.put(UpdateNameController());
 
     return Scaffold(
-      appBar: const CustomAppbar(),
+      appBar: const CustomAppbar(isHome: false, gradientClr1: kColorConstants.klElevatedGrdClr1, gradientClr2: kColorConstants.klElevatedGrdClr2,),
 
       body: Padding(
         padding: const EdgeInsets.all(kSizes.largePadding),

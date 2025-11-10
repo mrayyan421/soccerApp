@@ -15,7 +15,8 @@ class textWidgetRegistrationScreen extends StatelessWidget {
         color: clr,
         fontStyle: FontStyle.italic,
         fontFamily: 'assets/fonts/Poppins/Poppins-Thin',
-        fontSize: 12
+        fontSize: 16,
+          fontWeight:FontWeight.w300
       ),
     );
   }

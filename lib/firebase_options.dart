@@ -27,10 +27,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.macOS:
         return macos;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -44,40 +41,51 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyB-Kv41hrcFzieIVFl6gs7PR8NH9F45iwk',
-    appId: '1:908319216413:web:b6c99cfa690ba51d7907f4',
-    messagingSenderId: '908319216413',
-    projectId: 'funoon-95f59',
-    authDomain: 'funoon-95f59.firebaseapp.com',
-    storageBucket: 'funoon-95f59.firebasestorage.app',
-    measurementId: 'G-GXRXZJEPEC',
+    apiKey: 'AIzaSyBpmA_K3Cidog2G0OQq_P3fwi7maDiU9kg',
+    appId: '1:190355510687:web:6d4fb36c6c286f0757d9aa',
+    messagingSenderId: '190355510687',
+    projectId: 'soccerapp-bd2bb',
+    authDomain: 'soccerapp-bd2bb.firebaseapp.com',
+    storageBucket: 'soccerapp-bd2bb.firebasestorage.app',
+    measurementId: 'G-V2WQGD4LKD',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDxsDAPt1jUjaFAZge6iS_KY7AzaoHY70E',
-    appId: '1:908319216413:android:20bddaa6433a8ca57907f4',
-    messagingSenderId: '908319216413',
-    projectId: 'funoon-95f59',
-    storageBucket: 'funoon-95f59.firebasestorage.app',
+    apiKey: 'AIzaSyC04I9aYT56URuZPN3VyOicOSIhRmXPgzc',
+    appId: '1:190355510687:android:c4791e8fb8cb33c857d9aa',
+    messagingSenderId: '190355510687',
+    projectId: 'soccerapp-bd2bb',
+    storageBucket: 'soccerapp-bd2bb.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyD5aXUVI-sasIqh9W87UQVDs8uFoc33qpo',
-    appId: '1:908319216413:ios:41b2697af63f1e647907f4',
-    messagingSenderId: '908319216413',
-    projectId: 'funoon-95f59',
-    storageBucket: 'funoon-95f59.firebasestorage.app',
-    androidClientId: '908319216413-3cr8ntrud8ab9s77mp4v9ttn0oee1rhs.apps.googleusercontent.com',
-    iosClientId: '908319216413-7el5p3gu7maogs12qlkc8gkfqe0bgisc.apps.googleusercontent.com',
-    iosBundleId: 'com.example.ecomfinal',
+    apiKey: 'AIzaSyAcK3o9_jxZe0thKNqC58cMru1p4BJka14',
+    appId: '1:190355510687:ios:1e9c745fa041a75357d9aa',
+    messagingSenderId: '190355510687',
+    projectId: 'soccerapp-bd2bb',
+    storageBucket: 'soccerapp-bd2bb.firebasestorage.app',
+    androidClientId: '190355510687-vkrbp4fmmv96ioulm95nuhvsisufsd7s.apps.googleusercontent.com',
+    iosClientId: '190355510687-r8ib995kme18vjv15u9ngt2hhm2t86bn.apps.googleusercontent.com',
+    iosBundleId: 'com.example.bTb',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyD5aXUVI-sasIqh9W87UQVDs8uFoc33qpo',
-    appId: '1:908319216413:ios:41b2697af63f1e647907f4',
-    messagingSenderId: '908319216413',
-    projectId: 'funoon-95f59',
-    storageBucket: 'funoon-95f59.firebasestorage.app',
-    iosBundleId: 'com.example.ecomfinal',
+    apiKey: 'AIzaSyAcK3o9_jxZe0thKNqC58cMru1p4BJka14',
+    appId: '1:190355510687:ios:1e9c745fa041a75357d9aa',
+    messagingSenderId: '190355510687',
+    projectId: 'soccerapp-bd2bb',
+    storageBucket: 'soccerapp-bd2bb.firebasestorage.app',
+    iosBundleId: 'com.example.bTb',
   );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyBpmA_K3Cidog2G0OQq_P3fwi7maDiU9kg',
+    appId: '1:190355510687:web:84764b870d19c64b57d9aa',
+    messagingSenderId: '190355510687',
+    projectId: 'soccerapp-bd2bb',
+    authDomain: 'soccerapp-bd2bb.firebaseapp.com',
+    storageBucket: 'soccerapp-bd2bb.firebasestorage.app',
+    measurementId: 'G-GXK9HQNZDS',
+  );
+
 }

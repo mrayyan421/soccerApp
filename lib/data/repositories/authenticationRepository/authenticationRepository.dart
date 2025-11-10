@@ -2,6 +2,8 @@ import 'package:b_t_b/bottomNavBar.dart';
 import 'package:b_t_b/common/widgets/loaders/basicLoaders.dart';
 import 'package:b_t_b/features/authentication/screens/appLanding.dart';
 import 'package:b_t_b/features/authentication/screens/login/login.dart';
+import 'package:b_t_b/features/authentication/screens/onBoarding.dart';
+import 'package:b_t_b/features/authentication/screens/registration/registration2.dart';
 import 'package:b_t_b/utils/helpers/fullScreenLoader.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -37,6 +39,7 @@ class AuthenticationRepository extends GetxController{
     if(user!=null){
       if(user.emailVerified){
         Get.offAll(()=> const NavigationMenu());
+        // Get.offAll(()=> const NavigationMenu());///TODO: use this after completing registration screens
       }else{
         Get.offAll(()=>VerifyEmail(email: _auth.currentUser?.email,));
       }
@@ -47,7 +50,7 @@ class AuthenticationRepository extends GetxController{
       if (deviceStorage.read('isFirstTime') != true) {
         Get.offAll(() => const LoginPage()); // Show onboarding screen
       } else {
-        Get.offAll(() => const Applanding()); // Show login screen
+        Get.offAll(() => const OnboardingScreen()); // Show login screen
       }
     }
   }
@@ -65,7 +68,7 @@ class AuthenticationRepository extends GetxController{
     } on PlatformException catch (e) {
       throw FirebaseAuthException(code: e.code);
     } catch (e) {
-      kLoaders.errorSnackBar(title: 'Login Error',message: 'Insert Data Correcly');
+      kLoaders.errorSnackBar(title: 'Login Error',message: 'Insert Data Correctly');
       throw 'Something went wrong. Please try again';
     }
   }
@@ -92,9 +95,48 @@ class AuthenticationRepository extends GetxController{
       throw 'Something went wrong. Please try again';
     }
   }
+  //func to login with twitter
+  /*Future<UserCredential> loginWithTwitter() async {
+    try {
+      // Create TwitterLogin instance
+      final twitterLogin = TwitterLogin(
+        apiKey: 'ZagpkO6a7d86uzNMZjQxr2a4E', //Mohammed's Twitter dev api key
+        apiSecretKey: 'aqGH7ox6rCHG1FduqZYyZWBQMdYynsWo8SpY7tSNN1X8cWKemZ', // Mohammed's API Secret
+        redirectURI: 'https://funoon-95f59.firebaseapp.com/__/auth/handler', // Mohammed's callback URL
+      );
+
+      final authResult = await twitterLogin.loginV2();
+
+      switch (authResult.status) {
+        case TwitterLoginStatus.loggedIn:
+        // Create Firebase credential from Twitter auth
+          final credential = TwitterAuthProvider.credential(
+            accessToken: authResult.authToken!,
+            secret: authResult.authTokenSecret!,
+          );
+
+          return await _auth.signInWithCredential(credential);
+
+        case TwitterLoginStatus.cancelledByUser:
+          throw 'Login cancelled by user';
+
+        case TwitterLoginStatus.error:
+          throw 'Twitter login error: ${authResult.errorMessage}';
+
+        default:
+          throw 'Unknown error occurred during Twitter login';
+      }
+    } on FirebaseAuthException catch (e) {
+      throw FirebaseAuthException(code: e.code, message: e.message);
+    } on PlatformException catch (e) {
+      throw FirebaseAuthException(code: e.code);
+    } catch (e) {
+      throw 'Twitter login failed: ${e.toString()}';
+    }
+  }*/
 
   //func for user registration with email pwd
-  Future<UserCredential> registerWithEmailAndPassword(String email, String password) async {
+  /*Future<UserCredential> registerWithEmailAndPassword(String email, String password) async {
     try {
       final userCredential = await _auth.createUserWithEmailAndPassword(
         email: email,
@@ -118,9 +160,60 @@ class AuthenticationRepository extends GetxController{
     } on PlatformException catch (e) {
       throw Exception('Platform error: ${e.message}');
     }
+  }*/
+  Future<UserCredential> registerWithEmailAndPassword(String email, String password) async {
+    try {
+      final userCredential = await _auth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      final user = userCredential.user;
+
+      if (user != null && !user.emailVerified) {
+        // Force reload to make sure Firebase fully registers the user
+        await user.reload();
+        await Future.delayed(const Duration(seconds: 1));
+
+        // Send verification email
+        await user.sendEmailVerification();
+
+        debugPrint("✅ Verification email sent to ${user.email}");
+      } else {
+        debugPrint("⚠️ No user or already verified");
+      }
+
+      return userCredential;
+    } on FirebaseAuthException catch (e) {
+      debugPrint("❌ FirebaseAuthException: ${e.code} - ${e.message}");
+      rethrow;
+    } catch (e) {
+      debugPrint("❌ General error: $e");
+      rethrow;
+    }
   }
+
+
 //func for sending verification email
-  Future<void> sendEmailVerification() async {
+  /*Future<void> sendEmailVerification() async {
+    try {
+      final user = _auth.currentUser;
+      if (user != null && !user.emailVerified) {
+        await user.sendEmailVerification();
+        debugPrint("Verification email sent to ${user.email}");
+      } else {
+        debugPrint("No user found or already verified");
+      }
+    } on FirebaseAuthException catch (e) {
+      debugPrint("FirebaseAuthException while sending verification: ${e.code} - ${e.message}");
+      throw Exception("Failed to send verification: ${e.message}");
+    } catch (e) {
+      debugPrint("General error in sendEmailVerification: $e");
+      throw Exception("Something went wrong while sending verification email.");
+    }
+  }*/
+
+  /*Future<void> sendEmailVerification() async {
     try {
       await _auth.currentUser?.sendEmailVerification();
     } on FirebaseAuthException catch (e) {
@@ -132,7 +225,7 @@ class AuthenticationRepository extends GetxController{
     } catch (e) {
       throw 'Something went wrong. Please try again';
     }
-  }
+  }*/
 
   //func to logout
   Future<void> logout() async {

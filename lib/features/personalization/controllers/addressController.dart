@@ -114,6 +114,7 @@ class AddressController extends GetxController {
   }
 }*/
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../common/widgets/loaders/basicLoaders.dart';
@@ -131,40 +132,44 @@ class AddressController extends GetxController {
 
   // Country-specific reactive variables
   final RxString selectedCountry = ''.obs;
+  final RxString selectedCountryFlag = ''.obs;
+  final RxString selectedCountryCode = ''.obs;
   final RxString selectedState = ''.obs;
   final RxString selectedCity = ''.obs;
 
+  final _db=FirebaseFirestore.instance;
+
   @override
   void onInit() {
-    fetchAddresses();
+    fetchUserAddress();
     super.onInit();
   }
 
-  /// Fetch all addresses for current user
-  Future<void> fetchAddresses() async {
-    try {
-      isLoading(true);
-      final userAddresses = await _addressRepository.getUserAddresses();
-      addresses.assignAll(userAddresses);
 
-      // Set default address if none is selected
-      if (selectedAddress.value == null) {
-        selectedAddress.value = userAddresses.firstWhereOrNull(
-                (addr) => addr.isDefault
-        ) ?? (userAddresses.isNotEmpty ? userAddresses.first : null);
-      }
+  /// Fetch user address info from Firestore and update observables
+  Future<void> fetchUserAddress() async {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return;
 
-      // Initialize country selection if available
-      if (selectedAddress.value != null && selectedAddress.value!.country.isNotEmpty) {
-        selectedCountry.value = selectedAddress.value!.country;
-        selectedState.value = selectedAddress.value!.state;
-        selectedCity.value = selectedAddress.value!.city;
-      }
-    } catch (e) {
-      Get.snackbar('Error', 'Failed to load addresses: ${e.toString()}');
-    } finally {
-      isLoading(false);
+    final doc = await _db.collection('Users').doc(uid).get();
+    if (doc.exists) {
+      final data = doc.data() ?? {};
+      selectedCountry.value = data['country'] ?? '';
+      selectedState.value = data['state'] ?? '';
+      selectedCity.value = data['city'] ?? '';
     }
+  }
+  /// Save or update address in Firestore
+  Future<void> saveUserAddress() async {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return;
+
+    await _db.collection('Users').doc(uid).update({
+      'country': selectedCountry.value,
+      'state': selectedState.value,
+      'city': selectedCity.value,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
   }
 
   /// Add new address with country support
@@ -172,7 +177,7 @@ class AddressController extends GetxController {
     try {
       isLoading(true);
       await _addressRepository.addAddress(newAddress);
-      await fetchAddresses(); // Refresh the list
+      await fetchUserAddress(); // Refresh the list
 
       // Update country selection if this is the default address
       if (newAddress.isDefault) {
@@ -254,7 +259,7 @@ class AddressController extends GetxController {
       selectedCity.value = city;
 
       // Refresh addresses list
-      await fetchAddresses();
+      await fetchUserAddress();
 
       kLoaders.successSnackBar(
         title: 'Success',
@@ -281,7 +286,7 @@ class AddressController extends GetxController {
       await _userAddressCollection(userId).doc(addressId).update(updates);
 
       // Refresh local data
-      await fetchAddresses();
+      await fetchUserAddress();
 
       kLoaders.successSnackBar(
         title: 'Success',
@@ -317,7 +322,7 @@ class AddressController extends GetxController {
   Future<void> setDefaultAddress(String addressId) async {
     try {
       await _addressRepository.setDefaultAddress(addressId);
-      await fetchAddresses(); // Refresh to update selectedAddress
+      await fetchUserAddress(); // Refresh to update selectedAddress
 
       // Update country selection from the new default address
       if (selectedAddress.value != null) {
@@ -331,7 +336,7 @@ class AddressController extends GetxController {
         message: 'Default address updated successfully',
       );
     } catch (e) {
-      await fetchAddresses(); // Refresh on error
+      await fetchUserAddress(); // Refresh on error
       kLoaders.errorSnackBar(
         title: 'Error',
         message: 'Failed to set default address: ${e.toString()}',
@@ -343,7 +348,7 @@ class AddressController extends GetxController {
   Future<void> deleteAddress(String addressId) async {
     try {
       await _addressRepository.deleteAddress(addressId);
-      await fetchAddresses();
+      await fetchUserAddress();
       kLoaders.successSnackBar(
           title: 'Success',
           message: 'Address deleted successfully'

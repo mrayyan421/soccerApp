@@ -37,12 +37,23 @@ dependencies:
   cached_network_image: ^3.4.1
   share_plus: ^11.0.0
   pinput: ^5.0.1
-  country_state_city_picker: ^1.2.8
   #  flutter_native_splash: ^2.4.4
 
   path_provider: any
   geolocator: ^14.0.2
   shared_preferences: ^2.5.3
+  font_awesome_flutter: ^10.9.1
+#  country_picker: ^2.0.27
+  google_fonts: ^6.3.1
+  country_picker_plus: ^2.0.2
+  file_picker: ^10.3.3
+  geocoding: ^4.0.0
+  flutter_osm_plugin: ^1.4.2
+  flutter_dotenv: ^6.0.0
+  pull_to_refresh: ^2.0.0
+#  zego_uikit_prebuilt_live_streaming: ^3.14.6   ##for live
+#  country_state_city_picker: ^1.2.8
+#  twitter_login: ^4.4.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -52,10 +63,11 @@ dev_dependencies:
 
 flutter:
 
-  #  uses-material-design: true
+  uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
   assets:
+    - .env
     - assets/images/
     - assets/logo/
     - assets/icons/

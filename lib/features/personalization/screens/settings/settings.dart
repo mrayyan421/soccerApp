@@ -6,7 +6,6 @@ import 'package:b_t_b/features/personalization/controllers/userController.dart';
 import 'package:b_t_b/features/personalization/screens/aboutUs/aboutUs.dart';
 import 'package:b_t_b/features/personalization/screens/address/addressMain/address.dart';
 import 'package:b_t_b/features/personalization/screens/sellerStory/sellerStoryScreen.dart';
-import 'package:b_t_b/features/shop/controllers/homeController.dart';
 import 'package:b_t_b/utils/constants/colorConstants.dart';
 import 'package:b_t_b/utils/constants/size.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +14,7 @@ import 'package:geolocator/geolocator.dart';
 import '../../../../common/widgets/listTileWidgetSettingsScreen.dart';
 import '../../../../common/widgets/commonWidgets/shimmers/shimmerEffect.dart';
 import '../../../../data/repositories/authenticationRepository/authenticationRepository.dart';
+import '../../../home/controllers/homeController.dart';
 import '../../controllers/sellerStoryController.dart';
 import '../chatScreen/chatManagement.dart';
 
@@ -197,7 +197,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         controller.profileLoading.value
                             ? const ShimmerEffect(width: 100, height: 20)
                             : Text(
-                          user.fullName,
+                          user.firstName,
                           style: Theme.of(context)
                               .textTheme
                               .titleLarge
@@ -254,11 +254,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     precedingIcon: 'assets/icons/chat.png',
                     title: "Chat Management",
                     subtitle: "Manage your Account here",
-                    onTap: () => Get.to(
-                      ChatManagementScreen(),
-                      transition: Transition.leftToRightWithFade,
-                      duration: const Duration(milliseconds: 700),
-                    ),
+                    onTap: () {}
                   ),
                   SettingsListTileWidget(
                     precedingIcon: 'assets/icons/customerManagement.png',

@@ -7,9 +7,9 @@ class kIconButtonTheme{
 
   static IconButtonThemeData lightIconButton=IconButtonThemeData(
     style: ButtonStyle(
-      backgroundColor: const WidgetStatePropertyAll<Color>(kColorConstants.klOrangeColor,),
-      foregroundColor: const WidgetStatePropertyAll<Color>(kColorConstants.klDateTextBottomNavBarSelectedIconColor,),
-      iconColor: const WidgetStatePropertyAll<Color>(Color(0xffE8CEB0),),
+      backgroundColor: const WidgetStatePropertyAll<Color>(kColorConstants.klIconButtonColor,),
+      foregroundColor: const WidgetStatePropertyAll<Color>(kColorConstants.klDateBgColor,),
+      iconColor: const WidgetStatePropertyAll<Color>(Color(0xff4f4d46),),
       iconSize: const WidgetStatePropertyAll<double>(20.0),
       maximumSize: const WidgetStatePropertyAll<Size>(Size(50.0,50.0),),
       minimumSize: const WidgetStatePropertyAll<Size>(Size(40.0,40.0),),

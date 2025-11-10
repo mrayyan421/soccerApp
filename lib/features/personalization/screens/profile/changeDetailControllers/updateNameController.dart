@@ -13,7 +13,8 @@ class UpdateNameController extends GetxController {
   // Singleton instance
   static UpdateNameController get instance => Get.find();
 
-  final nameController = TextEditingController();
+  final firstNameController = TextEditingController();
+  final lastNameController = TextEditingController();
   final phoneController = TextEditingController();
 
   // Dependencies
@@ -29,7 +30,8 @@ class UpdateNameController extends GetxController {
 
   /// Initialize name fields with current user data
   Future<void> initializeNames() async {
-    nameController.text = userController.user.value.fullName ?? '';
+    firstNameController.text = userController.user.value.firstName ?? '';
+    lastNameController.text = userController.user.value.lastName ?? '';
     phoneController.text = userController.user.value.phoneNumber ?? '';
   }
 
@@ -57,7 +59,7 @@ class UpdateNameController extends GetxController {
       }
 
       // Prepare and update
-      final newName = nameController.text.trim();
+      final newName = firstNameController.text.trim();
       final newPhone = phoneController.text.trim();
       final updateData = {'fullName': newName,'phoneNumber':newPhone};
 
@@ -66,9 +68,11 @@ class UpdateNameController extends GetxController {
       // Update local user object safely
       userController.user.value = UserModel(
         uid: userController.user.value.uid,
-        fullName: userController.user.value.fullName,
+        firstName: userController.user.value.firstName,
+        lastName: userController.user.value.lastName,
         email: userController.user.value.email,
         role: userController.user.value.role,
+        gender: userController.user.value.gender,
         phoneNumber: userController.user.value.phoneNumber,
         profilePic: userController.user.value.profilePic,
         createdAt: userController.user.value.createdAt,
@@ -106,7 +110,7 @@ class UpdateNameController extends GetxController {
 
   @override
   void onClose() {
-    nameController.dispose();
+    firstNameController.dispose();
     phoneController.dispose();
     super.onClose();
   }

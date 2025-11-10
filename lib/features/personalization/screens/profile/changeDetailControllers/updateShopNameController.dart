@@ -66,9 +66,11 @@ class UpdateShopNameController extends GetxController {
       // Update local user object
       userController.user.value = UserModel(
           uid: userController.user.value.uid,
-          fullName: userController.user.value.fullName,
+          firstName: userController.user.value.firstName,
+          lastName: userController.user.value.lastName,
           email: userController.user.value.email,
           role: userController.user.value.role,
+          gender: userController.user.value.gender,
           phoneNumber: userController.user.value.phoneNumber,
           profilePic: userController.user.value.profilePic,
           createdAt: userController.user.value.createdAt,

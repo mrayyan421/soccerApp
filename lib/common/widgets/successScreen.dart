@@ -1,5 +1,7 @@
 import 'package:b_t_b/common/styles/spacingStyle.dart';
+import 'package:b_t_b/common/styles/styledElevatedButton.dart';
 import 'package:b_t_b/data/repositories/authenticationRepository/authenticationRepository.dart';
+import 'package:b_t_b/utils/constants/colorConstants.dart';
 import 'package:b_t_b/utils/constants/size.dart';
 import 'package:b_t_b/utils/theme/theme.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +20,7 @@ class SuccessScreen extends StatelessWidget {
           children: [Image.asset('assets/images/success.gif',width: 350,height: 350),
           Text(subTitle,textAlign: TextAlign.center,),
           const SizedBox(height: kSizes.mediumPadding,),
-          SizedBox(width: double.infinity,child: ElevatedButton(onPressed: ()=>AuthenticationRepository.instance.screenRedirect(), child: Text(btnText,textAlign:TextAlign.center,style: kAppTheme.lightTheme.textTheme.labelMedium,)),)],),),
+          SizedBox(width: double.infinity,child:StyledElevatedButton(gradientClr1: kColorConstants.klElevatedGrdClr1, gradientClr2: kColorConstants.klElevatedGrdClr2, btnText: btnText, onPressed:()=> AuthenticationRepository.instance.screenRedirect()) ,)],),),
     );
   }
 }

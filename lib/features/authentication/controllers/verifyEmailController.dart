@@ -1,47 +1,106 @@
 import 'dart:async';
-
 import 'package:b_t_b/common/widgets/loaders/basicLoaders.dart';
 import 'package:b_t_b/common/widgets/successScreen.dart';
-import 'package:b_t_b/data/repositories/authenticationRepository/authenticationRepository.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 
-// TODO: Controller for email verification component
+class VerifyEmailController extends GetxController {
+  static VerifyEmailController get instance => Get.find();
 
-class VerifyEmailController extends GetxController{
-  static VerifyEmailController get instance=>Get.find();
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  Timer? _verificationTimer;
+  bool _emailSent = false;
+
   @override
   void onInit() {
-    // TODO: implement onInit for sending email when redirected to VerifyEmail()
-    sendEmailVerification();
-    autoRedirect();
     super.onInit();
+    sendEmailIfNeeded();
+    _startAutoRedirect();
   }
-  //send email verification link
-  sendEmailVerification()async{
-    try{
-      await AuthenticationRepository.instance.sendEmailVerification();
-      kLoaders.successSnackBar(title: 'Email Sent',message: 'Check your mail and verify...');
-    }catch(e){
-      kLoaders.errorSnackBar(title: 'Dang it',message: e.toString());
+
+  @override
+  void onClose() {
+    _verificationTimer?.cancel();
+    super.onClose();
+  }
+
+  /// 🔹 Sends email verification only if not already sent recently
+  Future<void> sendEmailIfNeeded() async {
+    final user = _auth.currentUser;
+
+    if (user == null) {
+      kLoaders.errorSnackBar(
+        title: "No user found",
+        message: "Please log in again.",
+      );
+      return;
+    }
+
+    if (_emailSent) return; // prevent duplicate sends on rebuilds
+
+    try {
+      await user.sendEmailVerification();
+      _emailSent = true;
+      kLoaders.successSnackBar(
+        title: "Verification Email Sent",
+        message: "Please check your inbox (and spam folder).",
+      );
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'too-many-requests') {
+        kLoaders.errorSnackBar(
+          title: "Too Many Requests",
+          message:
+          "You’ve sent too many verification requests. Please wait a few minutes before trying again.",
+        );
+      } else {
+        kLoaders.errorSnackBar(
+          title: "Email Send Failed",
+          message: e.message ?? "An unknown error occurred.",
+        );
+      }
+    } catch (e) {
+      kLoaders.errorSnackBar(
+        title: "Unexpected Error",
+        message: e.toString(),
+      );
     }
   }
-  //func for redirecting automatically
-  autoRedirect(){
-    Timer.periodic(const Duration(seconds: 1), (timer)async{//keep calling func after interval of 1sec
-      await FirebaseAuth.instance.currentUser?.reload();
-      final user=FirebaseAuth.instance.currentUser;
-      if(user?.emailVerified??false){
-        timer.cancel();//if email verified timer stops. else email not verified, timer keeps on running repeatedly
-        Get.offAll(const SuccessScreen(subTitle: 'Congatulations! Email Registered', btnText: 'Get Started with ArtsWell...'));
-      }
-    });
+
+  /// 🔹 Periodically checks if the user has verified their email
+  void _startAutoRedirect() {
+    _verificationTimer =
+        Timer.periodic(const Duration(seconds: 3), (timer) async {
+          await _auth.currentUser?.reload();
+          final user = _auth.currentUser;
+
+          if (user?.emailVerified ?? false) {
+            timer.cancel();
+            Get.offAll(
+              const SuccessScreen(
+                subTitle: 'Congratulations! Your email has been verified.',
+                btnText: 'Get Started with Globul...',
+              ),
+            );
+          }
+        });
   }
-  //func for checking if the email is verified or not
-  manuallyCheckVerifiedEmail(){
-    final currentUser= FirebaseAuth.instance.currentUser;
-    if(currentUser!=null && currentUser.emailVerified){
-      Get.offAll(const SuccessScreen(subTitle: 'Congatulations! Email Registered', btnText: 'Get Started by logging in...'));
+
+  /// 🔹 Manual check button (if you add one in UI)
+  Future<void> manuallyCheckVerifiedEmail() async {
+    await _auth.currentUser?.reload();
+    final currentUser = _auth.currentUser;
+    if (currentUser != null && currentUser.emailVerified) {
+      Get.offAll(
+        const SuccessScreen(
+          subTitle: 'Congratulations! Email Verified.',
+          btnText: 'Continue to Login',
+        ),
+      );
+    } else {
+      kLoaders.errorSnackBar(
+        title: "Still Pending",
+        message: "Your email is not verified yet. Please check your inbox.",
+      );
     }
   }
 }

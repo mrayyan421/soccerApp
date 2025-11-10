@@ -1,1 +1,0 @@
-//TODO: if free of cost logistics api available, integrate it

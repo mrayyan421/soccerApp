@@ -147,7 +147,7 @@ class TermsAndConditionsPage extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             const Text(
-              'support@btbapp.com\n'
+              'Ksidibay@gmail.com\n'
                   '+1 (302) 384-5088\n'
                   'Karim Sidibay\n'
                   'Owner BTB\n',

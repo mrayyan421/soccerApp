@@ -56,7 +56,7 @@ class RoleSelectionScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    user.fullName.isNotEmpty ? user.fullName : 'User Name',
+                    user.firstName.isNotEmpty ? user.firstName : 'User Name',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -102,60 +102,46 @@ class RoleSelectionScreen extends StatelessWidget {
                 children: [
                   _buildRoleCard(
                     context,
-                    title: UserModel.roleNbaPlayer,
-                    icon: 'assets/icons/basketball.png',
-                  ),
-                  _buildRoleCard(
-                    context,
-                    title: UserModel.roleWnbaPlayer,
-                    icon: 'assets/icons/basketball.png',
-                  ),
-                  _buildRoleCard(
-                    context,
-                    title: UserModel.roleInternationalPro,
-                    icon: 'assets/icons/basketball.png',
-                    subtitle: 'Male',
-                  ),
-                  _buildRoleCard(
-                    context,
-                    title: UserModel.roleBasketballPlayerWoman,
-                    icon: 'assets/icons/basketball.png',
-                    subtitle: 'Female'
-                  ),
-                  _buildRoleCard(
-                    context,
                     title: UserModel.roleHighSchoolPlayer,
-                    icon: 'assets/icons/school.png',
+                    // icon: 'assets/icons/school.png',
                   ),
                   _buildRoleCard(
                     context,
                     title: UserModel.roleMiddleSchoolPlayer,
-                    icon: 'assets/icons/school.png',
+                    // icon: 'assets/icons/school.png',
                   ),
                   _buildRoleCard(
                     context,
-                    title: UserModel.roleElementaryPlayer,
-                    icon: 'assets/icons/school.png',
+                    title: UserModel.semiProPlayer,
+                    // icon: 'assets/icons/basketball.png',
                   ),
                   _buildRoleCard(
                     context,
-                    title: UserModel.roleCoach,
-                    icon: 'assets/icons/school.png',
-                  ),
-                  _buildRoleCard(
-                    context,
-                    title: UserModel.roleTrainer,
-                    icon: 'assets/icons/fitnessCenter.png',
+                    title: UserModel.youthAcademyPlayer,
+                    // icon: 'assets/icons/basketball.png',
                   ),
                   _buildRoleCard(
                     context,
                     title: UserModel.roleFan,
-                    icon: 'assets/icons/fan.png',
+                    // icon: 'assets/icons/basketball.png',
+                    subtitle: 'Male',
+                  ),
+                  _buildRoleCard(
+                      context,
+                      title: UserModel.roleCoach,
+                      // icon: 'assets/icons/basketball.png',
+                      subtitle: 'Female'
+                  ),
+
+                  _buildRoleCard(
+                    context,
+                    title: UserModel.roleTrainer,
+                    // icon: 'assets/icons/school.png',
                   ),
                   _buildRoleCard(
                     context,
                     title: UserModel.roleOther,
-                    icon: 'assets/icons/others.png',
+                    // icon: 'assets/icons/others.png',
                   ),
                 ],
               );
@@ -192,13 +178,13 @@ class RoleSelectionScreen extends StatelessWidget {
 
   Widget _buildRoleCard(BuildContext context, {
     required String title,
-    required String icon,
+    // required String icon,
     String? subtitle,
   }) {
     return Obx(() => RoleSelectionCard(
       title: title,
       subtitle: subtitle,
-      icon: icon,
+      // icon: icon,
       isSelected: selectedRole.value == title,
       onTap: () => selectedRole.value = title,
     ));
@@ -215,9 +201,11 @@ class RoleSelectionScreen extends StatelessWidget {
       final updatedUser = userController.user.value;
       userController.user.value = UserModel(
         uid: updatedUser.uid,
-        fullName: updatedUser.fullName,
+        firstName: updatedUser.firstName,
+        lastName: updatedUser.lastName,
         email: updatedUser.email,
         role: newRole,
+        gender: updatedUser.gender,
         phoneNumber: updatedUser.phoneNumber,
         profilePic: updatedUser.profilePic,
         createdAt: updatedUser.createdAt,

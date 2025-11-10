@@ -9,6 +9,9 @@
         android:label="b_t_b"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableFlutterEngineRestart"
+            android:value="true" />
 
         <activity
             android:name=".MainActivity"

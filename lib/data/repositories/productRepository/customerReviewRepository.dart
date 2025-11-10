@@ -1,7 +1,7 @@
 // File: lib/data/repositories/customerReviewRepository.dart
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../../../features/shop/models/customerReviewModel.dart';
+import '../../../features/home/models/customerReviewModel.dart';
 
 class CustomerReviewRepository {
   final FirebaseFirestore _db = FirebaseFirestore.instance;

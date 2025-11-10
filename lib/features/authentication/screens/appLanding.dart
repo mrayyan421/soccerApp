@@ -1,3 +1,5 @@
+//TODO: THIS CLASS CAN BE USED TO ADD GUIDLINE SCEEEN=> in authentication repository, replace onboarding screen with this class in screenRedirect method
+
 import 'package:b_t_b/utils/constants/colorConstants.dart';
 import 'package:b_t_b/utils/device/deviceComponents.dart';
 import 'package:flutter/material.dart';

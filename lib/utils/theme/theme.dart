@@ -1,4 +1,5 @@
 import 'package:b_t_b/utils/constants/colorConstants.dart';
+import 'package:b_t_b/utils/theme/customThemes/navBarTheme.dart';
 import 'package:flutter/material.dart';
 import 'customThemes/textTheme.dart';
 import 'customThemes/appBarTheme.dart';
@@ -46,11 +47,16 @@ class kAppTheme{
     scaffoldBackgroundColor: Colors.white,
     textTheme: kTextTheme.lightTextTheme,
     appBarTheme: kAppBarTheme.lightAppBarTheme,
+    navigationBarTheme: kNavBarTheme.lightNavigationBarThemeData,
     bottomNavigationBarTheme: kBottomNavigationBarTheme.lightBottomNavBarThemeData,
     bottomSheetTheme: kBottomSheetTheme.lightBottomSheetThemeData,
+    iconTheme: const IconThemeData(
+      color: Colors.white,
+      size: 24,
+    ),
     iconButtonTheme: kIconButtonTheme.lightIconButton,
     elevatedButtonTheme: kElevatedbuttonTheme.lightElevatedButtonTheme,
-    colorScheme: const ColorScheme(brightness: Brightness.light, primary: kColorConstants.klPrimaryColor, onPrimary: Colors.white, secondary: kColorConstants.klSecondaryColor, onSecondary: Colors.black, error: kColorConstants.klErrorColor, onError: Colors.white, surface: kColorConstants.klOrangeColor, onSurface: Colors.black,),
+    colorScheme: const ColorScheme(brightness: Brightness.light, primary: kColorConstants.klPrimaryColor, onPrimary: Colors.white, secondary: kColorConstants.klSecondaryColor, onSecondary: Colors.black, error: kColorConstants.klErrorColor, onError: Colors.white, surface: kColorConstants.klDeepBlueColor, onSurface: Colors.black,),
     datePickerTheme: kDateTimePickerTheme.lightDateTimePickerTheme,
     applyElevationOverlayColor: true,
     inputDecorationTheme: kInputDecorationTheme.lightInputDecoration,

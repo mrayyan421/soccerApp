@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "190355510687",
+    "project_id": "soccerapp-bd2bb",
+    "storage_bucket": "soccerapp-bd2bb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:190355510687:android:c4791e8fb8cb33c857d9aa",
+        "android_client_info": {
+          "package_name": "com.example.b_t_b"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "190355510687-vkrbp4fmmv96ioulm95nuhvsisufsd7s.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.b_t_b",
+            "certificate_hash": "8e9ba375ddf225f2d4385cd7c27b4e04e7ce2cf3"
+          }
+        },
+        {
+          "client_id": "190355510687-pdgigiv1re5q2lbk3jfbq4c8hkcakvkt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC04I9aYT56URuZPN3VyOicOSIhRmXPgzc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "190355510687-pdgigiv1re5q2lbk3jfbq4c8hkcakvkt.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "190355510687-r8ib995kme18vjv15u9ngt2hhm2t86bn.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.bTb"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:190355510687:android:3dba39370d27fb4e57d9aa",
+        "android_client_info": {
+          "package_name": "com.example.ecomfinal"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "190355510687-pdgigiv1re5q2lbk3jfbq4c8hkcakvkt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC04I9aYT56URuZPN3VyOicOSIhRmXPgzc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "190355510687-pdgigiv1re5q2lbk3jfbq4c8hkcakvkt.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "190355510687-r8ib995kme18vjv15u9ngt2hhm2t86bn.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.bTb"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

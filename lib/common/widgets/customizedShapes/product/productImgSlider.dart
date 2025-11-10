@@ -1,9 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
+///TODO: for image slider
+/*import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../features/personalization/controllers/userController.dart';
-import '../../../../features/shop/controllers/productController.dart';
 import '../../../../features/shop/models/productModel.dart';
 import '../../../../utils/constants/colorConstants.dart';
 import '../../../../utils/constants/size.dart';
@@ -21,7 +21,6 @@ class ProductImageSlider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<ProductController>();
 
     // Initialize with the current product
     if (controller.selectedProduct.value?.id != product.id) {
@@ -140,4 +139,4 @@ class ProductImageSlider extends StatelessWidget {
       ],
     );
   }
-}
+}*/

@@ -5,8 +5,8 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
+import '../../../features/home/models/productModel.dart';
 import '../../../features/personalization/controllers/userController.dart';
-import '../../../features/shop/models/productModel.dart';
 
 
 
@@ -294,7 +294,7 @@ class ProductRepository extends GetxController {
     await commentDocRef.update({
       'comment': newCommentText,
       'userId': currentUser.uid,
-      'userName': currentUser.fullName,
+      'userName': currentUser.firstName,
       'userType': currentUser.role,
       'createdAt': FieldValue.serverTimestamp().toString(),
       'initialized': false, // Optional: you can set it false after real comment

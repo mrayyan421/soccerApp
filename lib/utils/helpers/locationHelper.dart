@@ -1,4 +1,74 @@
-import 'package:geolocator/geolocator.dart';
+import 'dart:convert';
+import 'package:flutter/services.dart';
+
+class LocationHelper {
+  static List<dynamic>? _data;
+
+  /// Load JSON data once
+  static Future<void> init() async {
+    if (_data == null) {
+      final String response =
+      await rootBundle.loadString('packages/country_state_city_picker/lib/assets/country_state_city.json');
+      _data = json.decode(response);
+    }
+  }
+
+
+  /// Get states for given country code (e.g., 'US')
+  static List<String> getStates(String countryCode) {
+    if (_data == null) return [];
+
+    final country = _data!.firstWhere(
+          (c) => c['iso2'] == countryCode,
+      orElse: () => null,
+    );
+
+    if (country == null) return [];
+
+    final states = country['states'] as List<dynamic>;
+    return states.map((s) => s['name'] as String).toList();
+  }
+
+  /// Get cities of a given state
+  static List<String> getCities(String countryCode, String stateName) {
+    if (_data == null) return [];
+
+    final country = _data!.firstWhere(
+          (c) => c['iso2'] == countryCode,
+      orElse: () => null,
+    );
+    if (country == null) return [];
+
+    final states = country['states'] as List<dynamic>;
+    final state = states.firstWhere(
+          (s) => s['name'] == stateName,
+      orElse: () => null,
+    );
+
+    if (state == null) return [];
+    final cities = state['cities'] as List<dynamic>;
+    return cities.map((c) => c['name'] as String).toList();
+  }
+}
+
+class LocationService {
+  static Future<List<String>> getStatesByCountry(String country) async {
+    final String response =
+    await rootBundle.loadString('packages/country_state_city_picker/lib/data/states.json');
+    final data = json.decode(response) as List;
+
+    // Filter by country name
+    final states = data
+        .where((item) => item['country_name'] == country)
+        .map<String>((item) => item['name'] as String)
+        .toList();
+
+    return states;
+  }
+}
+
+
+/*import 'package:geolocator/geolocator.dart';
 import 'package:flutter/material.dart';
 
 /// Helper class for Geolocation API
@@ -45,4 +115,4 @@ class LocationHelper {
       // You might want to show an error message to the user here
     }
   }
-}
+}*/

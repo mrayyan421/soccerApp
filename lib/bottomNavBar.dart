@@ -1,16 +1,15 @@
+import 'package:b_t_b/features/news/screens/venueScreen.dart';
 import 'package:b_t_b/features/personalization/controllers/userController.dart';
-import 'package:b_t_b/features/shop/controllers/productController.dart';
-import 'package:b_t_b/features/shop/screens/cart/cart.dart';
-import 'package:b_t_b/features/shop/screens/favorite/favorite.dart';
-import 'package:b_t_b/features/shop/screens/home/home.dart';
-import 'package:b_t_b/features/shop/screens/store/shopScreen.dart';
+import 'package:b_t_b/features/personalization/screens/chatScreen/chatManagement.dart';
+import 'package:b_t_b/features/personalization/screens/events/eventsScreen.dart';
+import 'package:b_t_b/features/personalization/screens/settings/profileScreen.dart';
 import 'package:b_t_b/utils/constants/colorConstants.dart';
 import 'package:b_t_b/utils/theme/customThemes/textTheme.dart';
 import 'package:b_t_b/utils/theme/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'features/shop/controllers/orderController.dart';
+import 'features/home/screens/home/home.dart';
 
 class NavigationMenu extends StatelessWidget {
   const NavigationMenu({super.key});
@@ -18,104 +17,101 @@ class NavigationMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(NavigationController());
-    final productController = Get.put(ProductController());
-    final ordeerController=Get.put(OrderController());
 
     return Scaffold(
+      extendBody: true, // allows the nav bar to float over body
+      backgroundColor: Colors.grey[100],
+      body: Obx(() => controller.screens[controller.selectedIndex.value]),
       bottomNavigationBar: Obx(
-            () => NavigationBar(
-          backgroundColor: kColorConstants.klPrimaryColor,
-          labelTextStyle: WidgetStatePropertyAll(
-              kTextTheme.lightTextTheme.displaySmall!.copyWith(
-                  fontWeight: FontWeight.w600
-              )
+            () => Container(
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(30),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.blueGrey.withOpacity(0.15),
+                blurRadius: 15,
+                offset: const Offset(0, 5),
+              ),
+            ],
           ),
-          selectedIndex: controller.selectedIndex.value,
-          onDestinationSelected: (index) {
-            // Pre-load data when switching to HomeScreen
-            if (index == 0) {
-              productController.loadProducts();
-            }
-            controller.selectedIndex.value = index;
-          },
-              destinations: [
-                const NavigationDestination(
-                    icon: ImageIcon(AssetImage('assets/icons/home.png')),
-                    label: 'Home'
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(30),
+            child: BottomNavigationBar(
+              type: BottomNavigationBarType.fixed,
+              currentIndex: controller.selectedIndex.value,
+              onTap: (index) {
+                controller.selectedIndex.value = index;
+              },
+              backgroundColor: kColorConstants.klPrimaryColor,
+              elevation: 2,
+              selectedItemColor: kColorConstants.klAntiqueWhiteColor,
+              selectedIconTheme: const IconThemeData(size: 24,color: kColorConstants.klAntiqueWhiteColor),
+              unselectedIconTheme: const IconThemeData(size: 14,color: kColorConstants.klAntiqueWhiteColor),
+              unselectedItemColor: kColorConstants.klAntiqueWhiteColor,
+              selectedLabelStyle: kTextTheme.lightTextTheme.displaySmall!
+                  .copyWith(fontWeight: FontWeight.w600, fontSize: 12),
+              unselectedLabelStyle: kTextTheme.lightTextTheme.displaySmall!
+                  .copyWith(fontWeight: FontWeight.w400, fontSize: 11),
+              items: const [
+                BottomNavigationBarItem(
+                  icon: ImageIcon(AssetImage('assets/icons/home.png')),
+                  label: 'Home',
                 ),
-                if(UserController.instance.user.value.role == 'Seller')
-                  const NavigationDestination(
-                      icon: ImageIcon(AssetImage('assets/icons/store.png')),
-                      label: 'Shop'
-                  ),
-                const NavigationDestination(
-                    icon: ImageIcon(AssetImage('assets/icons/bidding.png')),
-                    label: 'Bidding'
+                BottomNavigationBarItem(
+                  icon: ImageIcon(AssetImage('assets/icons/globalChat.png')),
+                  label: 'Global Text',
                 ),
-                if(UserController.instance.user.value.role == 'Customer')
-                  const NavigationDestination(
-                      icon: ImageIcon(AssetImage('assets/icons/cart.png')),
-                      label: 'Cart'
-                  ),
-                const NavigationDestination(
-                    icon: ImageIcon(AssetImage('assets/icons/favorite.png')),
-                    label: 'Favorites'
+                BottomNavigationBarItem(
+                  icon: ImageIcon(AssetImage('assets/icons/events.png')),
+                  label: 'Events',
+                ),
+                BottomNavigationBarItem(
+                  icon: ImageIcon(AssetImage('assets/icons/location.png')),
+                  label: 'Stadiums',
+                ),
+                BottomNavigationBarItem(
+                  icon: ImageIcon(AssetImage('assets/icons/acct.png')),
+                  label: 'Profile',
                 ),
               ],
+            ),
+          ),
         ),
       ),
-      body: Obx(() {
-        // Show loading indicator only for HomeScreen while loading
-        if ((controller.selectedIndex.value == 0 && productController.isLoading.value) ||
-            (controller.selectedIndex.value == 3 && ordeerController.isLoading.value)) {
-          return const Center(
-            child: CircularProgressIndicator(
-              color: kColorConstants.klPrimaryColor,
-            ),
-          );
-        }
-        return controller.screens[controller.selectedIndex.value];
-      }),
     );
   }
 }
 
 class NavigationController extends GetxController {
   final Rx<int> selectedIndex = 0.obs;
-  final productController = Get.put(ProductController());
 
   List<Widget> get screens {
     final user = UserController.instance.user.value;
     if (user.role == 'Seller') {
       return [
         const HomeScreen(),
-        ShopScreen(sellerId: user.uid,shopName: user.shopName,),
-        _comingSoonWidget(), // Bidding for sellers
-        const kFavoriteScreen(), // Favorites for sellers
-        // _comingSoonWidget(), // Extra item if needed
+        ChatListScreen(),
+        EventsScreen(),
+        // FixturesNewsScreen(),
+        VenuesScreen(),
+        ProfileScreen(),
       ];
     } else {
-      // Customer screens
       return [
         const HomeScreen(),
-        _comingSoonWidget(), // Bidding for customers
-        CartScreen(), // Cart for customers
-        const kFavoriteScreen(), // Favorites for customers
+        ChatListScreen(),
+        EventsScreen(),
+        VenuesScreen(),
+        ProfileScreen(),
       ];
     }
   }
-
+///todo: remove this test widget after app completed
   Widget _comingSoonWidget() => Container(
-    height: double.infinity,
-    width: double.infinity,
     alignment: Alignment.center,
-    child: Text('Coming Soon', style: kAppTheme.lightTheme.textTheme.titleLarge),
+    child: Text('Coming Soon',
+        style: kAppTheme.lightTheme.textTheme.titleLarge),
   );
-
-  @override
-  void onInit() {
-    super.onInit();
-    productController.loadProducts();
-  }
 }
-

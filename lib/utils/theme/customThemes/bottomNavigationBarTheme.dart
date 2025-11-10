@@ -5,11 +5,11 @@ class kBottomNavigationBarTheme {
   kBottomNavigationBarTheme._();
 
   static const BottomNavigationBarThemeData lightBottomNavBarThemeData = BottomNavigationBarThemeData(
-    backgroundColor: kColorConstants.klPrimaryColor,
+    backgroundColor: kColorConstants.klAntiqueWhiteColor,
     elevation: 15.0,
     selectedIconTheme: IconThemeData(
       size: 22.0,
-      color: kColorConstants.klOrangeColor,
+      color: kColorConstants.klShapeColor,
     ),
     unselectedIconTheme: IconThemeData(
       size: 8.0,
@@ -20,12 +20,12 @@ class kBottomNavigationBarTheme {
     selectedLabelStyle: TextStyle(
       fontSize: 18.0,
       fontWeight: FontWeight.bold,
-      color: Colors.white,
+      color: kColorConstants.klPrimaryColor,
     ),
     unselectedLabelStyle: TextStyle(
       fontSize: 12.0,
       fontWeight: FontWeight.normal,
-      color: Colors.white,
+      color: kColorConstants.klShapeColor,
     ),
   );
 

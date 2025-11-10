@@ -1,3 +1,4 @@
+import 'package:b_t_b/utils/constants/colorConstants.dart';
 import 'package:b_t_b/utils/constants/size.dart';
 import 'package:b_t_b/utils/device/deviceComponents.dart';
 import 'package:flutter/material.dart';
@@ -5,7 +6,7 @@ import 'package:flutter/material.dart';
 class RoleSelectionCard extends StatelessWidget {
   final String title;
   final String? subtitle;
-  final String icon;
+  // final String icon;
   final bool isSelected;
   final VoidCallback onTap;
 
@@ -13,7 +14,7 @@ class RoleSelectionCard extends StatelessWidget {
     Key? key,
     required this.title,
     this.subtitle,
-    required this.icon,
+    // required this.icon,
     required this.isSelected,
     required this.onTap,
   }) : super(key: key);
@@ -74,15 +75,18 @@ class RoleSelectionCard extends StatelessWidget {
             ),
             padding: EdgeInsets.all(paddingValue),
             decoration: BoxDecoration(
-              color: isSelected
-                  ? Theme.of(context).colorScheme.primary.withOpacity(0.1)
-                  : Colors.white,
+              gradient: isSelected?LinearGradient(colors: [
+                kColorConstants.klElevatedGrdClr1,
+                kColorConstants.klElevatedGrdClr2
+              ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,):null,
               borderRadius: BorderRadius.circular(kSizes.mediumBorderRadius),
               border: Border.all(
                 color: isSelected
                     ? Theme.of(context).colorScheme.primary
-                    : Colors.grey.shade300,
-                width: isSelected ? 1 : 0.5,
+                    : Colors.grey.shade400,
+                width: isSelected ? 1.5 : 1,
               ),
               boxShadow: [
                 BoxShadow(
@@ -96,35 +100,37 @@ class RoleSelectionCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                ImageIcon(
+                /*ImageIcon(
                   AssetImage(icon),
                   color: isSelected
                       ? Theme.of(context).colorScheme.primary
                       : Colors.grey.shade600,
                   size: iconSize,
-                ),
-                SizedBox(width: isLandscape ? paddingValue / 2 : paddingValue), // Reduced spacing in landscape
+                ),*/
+                // SizedBox(width: isLandscape ? paddingValue / 2 : paddingValue), // Reduced spacing in landscape
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Title with flexible text wrapping
-                      Text(
-                        title,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: fontSize,
-                          fontWeight: FontWeight.w600,
-                          color: isSelected
-                              ? Theme.of(context).colorScheme.primary
-                              : Colors.black,
+                      Center(
+                        child: Text(
+                          title,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontSize: fontSize,
+                            fontWeight: FontWeight.w600,
+                            color: isSelected
+                                ? Theme.of(context).colorScheme.primary
+                                : Colors.black,
+                          ),
+                          maxLines: isLandscape ? 3 : 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        maxLines: isLandscape ? 3 : 2,
-                        overflow: TextOverflow.ellipsis,
                       ),
                       if (subtitle != null) ...[
                         SizedBox(height: isLandscape ? paddingValue / 4 : paddingValue / 3), // Reduced spacing in landscape
-                        Text(
+                        /*Text(
                           subtitle!,
                           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontSize: isLandscape ? fontSize - 1 : fontSize - 2, // Smaller subtitle in landscape
@@ -132,7 +138,7 @@ class RoleSelectionCard extends StatelessWidget {
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                        ),
+                        ),*/
                       ],
                     ],
                   ),

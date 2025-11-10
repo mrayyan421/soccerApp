@@ -14,7 +14,7 @@ class SellerStoryScreen extends StatelessWidget {
   final _storyController = TextEditingController();
   final _remarksController = TextEditingController();
   final _shopDetailsController = TextEditingController();
-  final _controller = Get.put(SellerStoryController());
+  final _controller = Get.put(StoryController());
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +77,7 @@ class SellerStoryScreen extends StatelessWidget {
                         const SizedBox(height: 8),
                         Text(
                           'Tap to change story picture',
-                          style: Theme.of(context).textTheme.bodySmall,
+                            style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Colors.black),
                         ),
                       ],
                     ),
@@ -118,8 +118,8 @@ class SellerStoryScreen extends StatelessWidget {
                     child: ElevatedButton(
                       onPressed: () => _controller.updateStory(
                         successStory: _storyController.text,
-                        remarks: _remarksController.text,
-                        shopDetails: _shopDetailsController.text,
+                        // remarks: _remarksController.text,
+                        // shopDetails: _shopDetailsController.text,
                       ),
                       style: ElevatedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 16),
@@ -142,7 +142,7 @@ class SellerStoryScreen extends StatelessWidget {
               SellerStory(
                   sellerId: UserController.instance.user.value.uid,
                   shopName: UserController.instance.user.value.shopName ??
-                      'ArtsWell'),
+                      'Globul'),
               transition: Transition.rightToLeftWithFade,
               duration: const Duration(milliseconds: 700))):const SizedBox.shrink(),
     );

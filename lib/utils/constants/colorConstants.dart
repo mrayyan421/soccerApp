@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 // Light Mode Color Constants
 class kColorConstants {
 
-  static const Color klPrimaryColor = Color(0xff1b1a4d);
+  static const Color klPrimaryColor = Color(0xff26438D);
+  static const Color klBgClrOnBoarding = Color(0xFF011A57);
   static const Color klShadowColor = Color(0xffcbc0a1);
   static const Color klSearchBarColor = Color(0xffE2E6E9);
   static const Color klSecondaryColor = Color(0xffF5F5F5);
@@ -16,7 +17,7 @@ class kColorConstants {
   static const Color klDateTextBottomNavBarUnSelectedIconColorAppBar = Color(0xFFC0B4B1);
   static const Color klDateTextBottomNavBarUnSelectedIconColor = Color(0xFF4B3931);
   static const Color klDialogueBoxColor = Color(0xff062c52);
-  static const Color klDateBgColor = Color(0xffFFC100);
+  static const Color klDateBgColor = Color(0xff2a589a);
   static const Color klDayOverlayColor = Color(0x61A98C7A);
   static const Color klSelectedDayColor1 = Color(0xffFF8A08);
   static const Color klSelectedDayColor2 = Color(0xA1CBA492);
@@ -34,9 +35,12 @@ class kColorConstants {
   static const Color klDividerColor = Color(0xff1A1A1A);
   static const Color klHyperTextColor = Color(0xE04686AF);
   static const Color klDeepBlueColor = Color(0xE0201581);
-  static const Color klBottomSheetBgColor = Color(0xffdcb066);
+  static const Color klBottomSheetBgColor = Color(0xE0201581);
   static const Color klProductContainerBgColor = Color(0xffffdebe);
   static const Color klVisitStoreElevationBtnClr = Color(0xff2ECC71);
+  static const Color klElevatedGrdClr1 = Color(0xFF6DEFFB);
+  static const Color klElevatedGrdClr2 = Color(0xFF3B6EC8);
+  static const Color klIconButtonColor = Color(0xFF6E99E0);
 
 // Dark Mode Color Constants
   static const Color kdPrimaryColor = Color(
